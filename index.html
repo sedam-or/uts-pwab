@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAKAD - Sistem Informasi Akademik</title>
+</head>
+<body>
+    <script src="js/data.js"></script>
+    <script>
+        // Jika sudah login, arahkan ke Daftar Dosen; jika belum, arahkan ke halaman Login
+        var userLogin = localStorage.getItem(KEY_USER_LOGIN);
+        if (userLogin) {
+            window.location.href = "lecturers/index.html";
+        } else {
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

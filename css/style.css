@@ -1,0 +1,208 @@
+/* Style tambahan sederhana untuk layout SIAKAD */
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+/* Mencegah konten utama meluber keluar layar pada flexbox */
+.d-flex > .flex-grow-1 {
+    min-width: 0;
+}
+
+/* Lebar offcanvas mobile agar pas di layar smartphone */
+.offcanvas-start {
+    --bs-offcanvas-width: 280px;
+}
+
+/* Hilangkan panah bawaan ganda pada dropdown select di browser modern */
+select.form-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+select.form-select::picker-icon {
+    display: none;
+}
+
+/* Lebar sidebar tetap di layar desktop (>= 992px) */
+.sidebar-desktop {
+    width: 260px;
+    min-height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+/* Kotak logo SIAKAD */
+.logo-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: #eef4ff;
+    color: #0d6efd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Label kecil kategori di sidebar */
+.sidebar-heading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+/* Tombol menu utama di sidebar */
+.sidebar-menu-btn {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-menu-btn:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.sidebar-menu-btn.active {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+/* Link submenu di sidebar */
+.sidebar-sublink {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem 0.4rem 2.1rem;
+    text-decoration: none;
+    font-size: 0.88rem;
+    color: #64748b;
+    border-radius: 6px;
+}
+
+.sidebar-sublink:hover {
+    color: #0d6efd;
+    background-color: #f8fafc;
+}
+
+.sidebar-sublink.active {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+.sidebar-sublink .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #0d6efd;
+    display: inline-block;
+}
+
+/* Topbar di atas konten utama */
+.topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    min-height: 64px;
+}
+
+/* Avatar bulat user di kanan atas */
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #eef4ff;
+    color: #0d6efd;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Badge pill lembut untuk homebase, prodi, tahun akademik, jabatan */
+.badge-soft {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    font-weight: 500;
+}
+
+.badge-soft-primary {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-weight: 500;
+}
+
+/* Radio card pilihan jabatan (Ketua / Sekretaris) */
+.radio-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    background-color: #ffffff;
+    transition: border-color 0.15s ease;
+}
+
+.radio-card.selected {
+    border-color: #0d6efd;
+    background-color: #f8fbff;
+}
+
+/* Sedikit penyesuaian tabel agar rapi */
+.table th {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+    background-color: #f1f5f9;
+    white-space: nowrap;
+    padding: 0.65rem 0.6rem;
+}
+
+.table td {
+    vertical-align: middle;
+    font-size: 0.875rem;
+    padding: 0.65rem 0.6rem;
+}
+
+/* Card di tampilan mobile */
+.mobile-data-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.9rem;
+    background-color: #ffffff;
+}
+
+.mobile-data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+    font-size: 0.88rem;
+}
+
+.mobile-data-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+}
