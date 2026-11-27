@@ -166,23 +166,116 @@ flowchart LR
 
 ---
 
-## 5. Desain Responsif & Styling (`css/style.css`)
+## 5. Desain Responsif & Dokumentasi Lengkap CSS (`css/style.css`)
 
-| Breakpoint | Perangkat | Perilaku Layout | Class Bootstrap / CSS yang Dipakai |
-| :--- | :--- | :--- | :--- |
-| `>= 992px` | Desktop / Laptop | Sidebar tetap di kiri (`260px`), konten utama di kanan, form 2 kolom, daftar berupa tabel | `.sidebar-desktop.d-none.d-lg-flex`, `.col-md-6`, `.d-none.d-md-block` |
-| `768px – 991px` | Tablet | Sidebar tersembunyi (buka via tombol hamburger sebagai Offcanvas `280px`), konten penuh, form 2 kolom, tabel dalam `.table-responsive` | `.d-lg-none`, `.offcanvas-start`, `.table-responsive` |
-| `< 768px` | Smartphone | Sidebar via Offcanvas, form menumpuk 1 kolom, tombol submit penuh & di atas tombol Batal, tabel berubah menjadi kartu bertumpuk | `.col-12`, `.flex-column-reverse.flex-md-row`, `.d-md-none`, `.mobile-data-card` |
+### A. Strategi Pemilihan Teknologi CSS (Kenapa Bootstrap 5 + `css/style.css` Tipis?)
 
-### Daftar Class Custom di `css/style.css`
-- `.d-flex > .flex-grow-1 { min-width: 0; }`: Mencegah container flexbox konten utama meluber keluar layar saat menampung tabel lebar; menjaga scroll horizontal tetap berada di dalam `.table-responsive`.
-- `.offcanvas-start { --bs-offcanvas-width: 280px; }`: Memperkecil lebar drawer menu mobile dari default `400px` menjadi `280px` agar pas di viewport smartphone `390px`.
-- `select.form-select` & `select.form-select::picker-icon { display: none; }`: Menghilangkan ikon panah native ganda pada `<select>` di Chromium modern agar hanya chevron Bootstrap yang tampil.
-- `.sidebar-desktop`, `.logo-box`, `.sidebar-heading`, `.sidebar-menu-btn` (`.active`), `.sidebar-sublink` (`.active`, `.dot`): Styling sidebar kiri dan menu accordion.
-- `.topbar`, `.user-avatar`: Header atas halaman dan lingkaran inisial akun user.
-- `.badge-soft`, `.badge-soft-primary`: Pill badge untuk Homebase, Prodi, Jabatan, dan Tahun Akademik.
-- `.radio-card` (`.selected`): Kotak pilihan radio button untuk jabatan Ketua (`chief`) dan Sekretaris (`secretary`).
-- `.mobile-data-card`, `.mobile-data-row`, `.mobile-data-label`: Tampilan kartu bertumpuk pengganti tabel di layar smartphone.
+| Pilihan yang Dipakai | Alternatif yang Tidak Dipilih | Alasan Pemilihan |
+| :--- | :--- | :--- |
+| **Bootstrap 5.3.3 via CDN** | Menulis CSS Grid/Flexbox + komponen modal/offcanvas/validasi dari nol (*pure CSS*) | Ketentuan UTS menyebut *HTML, CSS/Bootstrap, JS*. Bootstrap mempercepat pembuatan form validasi (`.is-invalid`), tabel responsif, dan menu geser mobile (`.offcanvas-start`) tanpa menulis ratusan baris media query & JS animasi sendiri. |
+| **Bootstrap CDN** | Tailwind CSS / SCSS / Webpack | Tidak butuh proses *build* (`npm run build`), sangat mudah dipelajari pemula, dan file HTML langsung bisa dibuka di browser. |
+| **1 file `css/style.css` sederhana** | Menaruh `<style>` inline di tiap HTML atau memecah CSS jadi banyak file | Menyimpan styling tambahan di 1 file terpusat menghindari duplikasi di 17 file HTML, sekaligus tetap ringan (~208 baris) dan mudah dibaca saat uji pemahaman. |
+
+---
+
+### B. Strategi Responsif per Ukuran Layar
+
+| Breakpoint | Perangkat | Perilaku Layout | Class Bootstrap / CSS yang Dipakai | Kenapa Bukan Alternatif Lain? |
+| :--- | :--- | :--- | :--- | :--- |
+| `>= 992px` | Desktop / Laptop | Sidebar tampil tetap di kiri (`260px`), konten utama di kanan, form 2 kolom, daftar berupa tabel | `.sidebar-desktop.d-none.d-lg-flex`, `.col-md-6`, `.d-none.d-md-block` | Memakai `992px` (`lg`) agar tablet portrait (~768–900px) tidak sesak oleh sidebar `260px`. |
+| `768px – 991px` | Tablet | Sidebar disembunyikan (buka via tombol hamburger sebagai Offcanvas `280px`), konten penuh, form 2 kolom, tabel scroll internal di dalam `.table-responsive` | `.d-lg-none`, `.offcanvas-start`, `.table-responsive` | Lebih lega dibanding memaksa sidebar tetap tampil di layar 800px. |
+| `< 768px` | Smartphone | Sidebar via Offcanvas, form 1 kolom, tombol *Simpan* di atas *Batal* dengan lebar penuh, tabel diganti kartu bertumpuk | `.col-12`, `.flex-column-reverse.flex-md-row`, `.d-md-none`, `.mobile-data-card` | Mengubah tabel menjadi kartu di HP jauh lebih mudah dibaca daripada memaksa user menggeser tabel horizontal 7 kolom di layar 390px (alternatif `.table-responsive` saja masih kurang nyaman di HP). |
+
+> **Penjelasan `flex-column-reverse flex-md-row` pada tombol Form**:
+> Di HTML, tombol **Batal** ditulis sebelum **Simpan** agar di desktop (`flex-md-row`) posisi **Batal** ada di kiri dan **Simpan** di kanan sesuai wireframe. Saat di layar HP (`flex-column-reverse`), urutannya otomatis terbalik sehingga tombol utama **Simpan** berada di paling atas dan lebih mudah dijangkau jempol, tanpa harus menduplikasi tombol di HTML.
+
+---
+
+### C. Penjelasan Detail Setiap Selector di `css/style.css` (Baris 1–208)
+
+#### 1. `body` (baris 3–6)
+- **Dipakai untuk**: Memberi warna latar abu-abu sangat terang (`#f8fafc`) dan warna teks abu-abu gelap (`#1e293b`) pada seluruh halaman.
+- **Kenapa bukan alternatif lain**:
+  - Tidak memakai latar putih polos (`#ffffff`) karena card/sidebar berwarna putih, sehingga `#f8fafc` memberi kontras lembut agar batas kartu dan sidebar langsung terlihat jelas.
+  - Tidak memakai hitam pekat (`#000000`) karena `#1e293b` (slate gelap) lebih nyaman dibaca di layar dan selaras dengan palet warna Bootstrap modern.
+
+#### 2. `.d-flex > .flex-grow-1 { min-width: 0; }` (baris 8–11)
+- **Dipakai untuk**: Mengizinkan kolom konten utama (sebelah kanan sidebar) menyusut mengikuti lebar sisa layar pada container Flexbox.
+- **Kenapa wajib ada & kenapa bukan alternatif lain**:
+  - Secara default di CSS Flexbox, flex item memiliki `min-width: auto`, yang berarti lebarnya tidak mau lebih kecil dari konten di dalamnya (seperti tabel dosen 7 kolom). Akibatnya seluruh halaman ikut melebar dan tombol `+ Tambah Dosen` serta header terpotong ke kanan.
+  - **Kenapa tidak pakai `body { overflow-x: hidden; }`?** `overflow-x: hidden` pada `body` hanya menyembunyikan bagian yang terpotong (tombol kanan tetap tidak bisa di-scroll!). Dengan `min-width: 0`, scroll horizontal terkunci rapi **di dalam** `.table-responsive` saja, sedangkan judul, tombol, dan pagination tetap pas di layar.
+
+#### 3. `.offcanvas-start { --bs-offcanvas-width: 280px; }` (baris 13–16)
+- **Dipakai untuk**: Mengatur lebar panel sidebar mobile (Offcanvas) menjadi `280px`.
+- **Kenapa bukan alternatif lain**:
+  - Default Bootstrap `--bs-offcanvas-width` adalah `400px`. Di smartphone lebar `390px`, nilai `400px` membuat drawer menutupi seluruh layar dan meluber `10px`.
+  - **Kenapa override CSS variable `--bs-offcanvas-width` bukan `width: 280px !important`?** Mengubah custom property resmi Bootstrap lebih bersih, tidak memaksa pakai `!important`, dan tetap menjaga transisi animasi Bootstrap berjalan mulus.
+
+#### 4. `select.form-select` & `select.form-select::picker-icon` (baris 18–27)
+- **Dipakai untuk**: Memastikan elemen `<select>` hanya menampilkan satu ikon panah chevron milik Bootstrap (`appearance: none`) dan menyembunyikan ikon panah bawaan `::picker-icon` (`▼`) pada browser Chromium versi baru.
+- **Kenapa bukan alternatif lain**:
+  - Alternatif lain adalah mengganti `<select>` dengan library dropdown kustom (seperti Select2 atau dropdown `<div>` + JS), yang terlalu kompleks dan berat untuk kode pemula. Cukup 2 rule CSS ini, elemen `<select>` native tetap aksesibel dan rapi.
+
+#### 5. `.sidebar-desktop` (baris 29–36)
+- **Dipakai untuk**: Mengatur sidebar kiri di layar desktop (`>= 992px`): lebar tetap `260px`, tinggi minimal setinggi layar (`min-height: 100vh`), latar putih, garis pemisah kanan (`border-right: 1px solid #e2e8f0`), dan `flex-shrink: 0` agar lebarnya tidak menyusut saat konten kanan penuh.
+- **Kenapa bukan `position: fixed; left: 0; top: 0;` + `margin-left: 260px` pada konten?**
+  - Dengan Flexbox (`<div class="d-flex">`), sidebar dan konten utama otomatis berdampingan tanpa perlu menghitung `margin-left` di setiap breakpoint atau khawatir konten tertimpa saat lebar berubah.
+
+#### 6. `.logo-box` (baris 38–50)
+- **Dipakai untuk**: Kotak ikon logo SIAKAD berukuran `40px x 40px` dengan sudut membulat (`border-radius: 10px`), latar biru lembut (`#eef4ff`), ikon biru (`#0d6efd`), serta `display: flex; align-items: center; justify-content: center;` untuk menengahkan ikon.
+- **Kenapa bukan `<img>` eksternal?** Memakai ikon Bootstrap (`bi-mortarboard-fill`) di dalam `.logo-box` tidak membutuhkan file gambar tambahan dan warnanya bisa diatur langsung via CSS.
+
+#### 7. `.sidebar-heading` (baris 52–59)
+- **Dipakai untuk**: Label kategori kecil berwarna pudar (`MENU UTAMA`, `AKUN`, serta label kecil di kartu info prodi/matkul) dengan `font-size: 0.72rem`, `font-weight: 700`, `letter-spacing: 0.06em`, dan `text-transform: uppercase`.
+- **Kenapa dibuat class khusus?** Diperlukan di banyak tempat (sidebar, offcanvas, info card) dengan ukuran & jarak huruf spesifik yang tidak disediakan utility class standar Bootstrap (`small` saja masih terlalu besar).
+
+#### 8. `.sidebar-menu-btn`, `.sidebar-menu-btn:hover`, `.sidebar-menu-btn.active` (baris 61–85)
+- **Dipakai untuk**: Tombol grup menu utama di sidebar (`Manajemen Dosen`, `Manajemen Program Studi`, `Manajemen Mata Kuliah`, dan `Keluar`). Mengatur `width: 100%`, `border: none`, `background: transparent`, `justify-content: space-between` (teks di kiri, ikon panah di kanan), efek hover abu-abu lembut (`#f1f5f9`), serta highlight biru penuh (`#0d6efd`) saat `.active`.
+- **Kenapa tidak memakai `.nav-pills .nav-link` bawaan Bootstrap?**
+  - Menu utama kita adalah `<button>` pemicu `data-bs-toggle="collapse"` yang punya ikon di kiri dan chevron di kanan, sehingga class khusus `.sidebar-menu-btn` jauh lebih ringkas dan mudah dibaca daripada menimpa banyak aturan bawaan `.nav-pills`.
+
+#### 9. `.sidebar-sublink`, `.sidebar-sublink:hover`, `.sidebar-sublink.active`, `.sidebar-sublink .dot` (baris 87–115)
+- **Dipakai untuk**: Link submenu di bawah menu utama (`Daftar Dosen`, `Tambah Dosen`, dll.). `padding-left: 2.1rem` memberi indentasi sejajar dengan teks menu induk, `.active` menebalkan teks warna biru, dan `.dot` menggambar titik biru `6px x 6px` di samping menu yang sedang dibuka.
+- **Kenapa pakai `<span class="dot"></span>` CSS bukan simbol karakter `•`?** Bentuk dan posisi vertikal titik biru lebih presisi dan rapi sejajar flexbox (`align-items: center; gap: 0.5rem`).
+
+#### 10. `.topbar` (baris 117–122)
+- **Dipakai untuk**: Bilah header di atas area konten dengan latar putih, garis bawah `#e2e8f0`, dan `min-height: 64px`.
+- **Kenapa `min-height: 64px` bukan `height: 64px` tetap?** Jika suatu saat isi topbar memanjang di layar sempit, tingginya masih fleksibel tanpa memotong teks.
+
+#### 11. `.user-avatar` (baris 124–137)
+- **Dipakai untuk**: Lingkaran inisial huruf pertama email user (`36px x 36px`, `border-radius: 50%`) di pojok kanan atas topbar.
+
+#### 12. `.badge-soft` & `.badge-soft-primary` (baris 139–152)
+- **Dipakai untuk**: Pill badge lembut pada kolom Homebase, Program Studi, Jabatan (`Ketua · chief` / `Sekretaris · secretary`), dan Tahun Akademik.
+- **Kenapa tidak memakai `.bg-primary` / `.bg-secondary` solid bawaan Bootstrap?** Warna solid terlalu mencolok dan membuat tabel ramai; badge soft dengan latar pastel + border tipis jauh lebih ringan dibaca dan sesuai dengan wireframe.
+
+#### 13. `.radio-card` & `.radio-card.selected` (baris 154–167)
+- **Dipakai untuk**: Kartu pilihan radio jabatan (`Ketua` / `Sekretaris`) pada form Pejabat Prodi. Memberi border dan highlight biru muda (`#f8fbff`) saat dipilih.
+- **Kenapa memakai class `.selected` yang diatur JS (`organizers.js`), bukan selector CSS `:has(input:checked)`?**
+  - Karena selector `:has()` tergolong fitur CSS baru dan pola menambah/menghapus class via JS (`classList.add/remove`) jauh lebih universal serta mudah dipahami pemula.
+
+#### 14. `.table th` & `.table td` (baris 169–184)
+- **Dipakai untuk**: Merapikan tabel data: header uppercase kecil (`0.76rem`) dengan latar `#f1f5f9` dan `white-space: nowrap` agar judul kolom tidak terpotong ke 2 baris, serta `vertical-align: middle` dan padding `0.65rem 0.6rem` pada sel agar tombol aksi sejajar di tengah vertikal.
+
+#### 15. `.mobile-data-card`, `.mobile-data-row`, `.mobile-data-label` (baris 186–208)
+- **Dipakai untuk**: Membentuk tampilan kartu bertumpuk di layar smartphone (`< 768px`) dengan label uppercase di kiri dan nilai di kanan (`display: flex; justify-content: space-between;`).
+- **Kenapa tidak langsung memakai `.card` Bootstrap biasa untuk setiap item mobile?**
+  - `.mobile-data-card` lebih ringan padding & border-nya agar muat banyak informasi ringkas di layar HP, serta memisahkan styling baris data mobile dari kartu container utama (`.card`).
+
+---
+
+### D. Pemetaan Utility Class Bootstrap 5 yang Dipakai di HTML
+
+| Class Bootstrap | Fungsi di Project Ini |
+| :--- | :--- |
+| `d-none d-lg-flex` / `d-lg-none` | Menampilkan sidebar desktop hanya di `>= 992px` dan tombol hamburger hanya di `< 992px`. |
+| `d-none d-md-block` / `d-md-none` | Menampilkan tabel di `>= 768px` dan kartu bertumpuk di `< 768px`. |
+| `offcanvas offcanvas-start` | Komponen drawer navigasi dari kiri untuk layar tablet & smartphone. |
+| `table-responsive` | Pembungkus tabel agar tetap bisa di-scroll horizontal di tablet tanpa merusak layout halaman. |
+| `novalidate` (atribut `<form>`) | Mematikan balon error bawaan browser sehingga validasi penuh dikendalikan oleh JavaScript + Bootstrap `.is-invalid`. |
+| `is-invalid` + `invalid-feedback` | Class yang ditambahkan/dihapus oleh JS untuk memberi border merah dan memunculkan pesan error tepat di bawah input. |
+| `text-nowrap` | Mencegah tombol (`Edit`, `Hapus`, `< Daftar Matkul`) patah menjadi 2 baris di layar sempit. |
+| `min-vh-100` | Memastikan tinggi container minimal setinggi layar penuh (100% viewport height). |
 
 ---
 
