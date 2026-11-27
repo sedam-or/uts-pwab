@@ -28,7 +28,7 @@ select.form-select::picker-icon {
 
 /* Lebar sidebar tetap di layar desktop (>= 992px) */
 .sidebar-desktop {
-    width: 260px;
+    width: 240px;
     min-height: 100vh;
     background-color: #ffffff;
     border-right: 1px solid #e2e8f0;
@@ -72,6 +72,7 @@ select.form-select::picker-icon {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
 }
 
 .sidebar-menu-btn:hover {
@@ -168,19 +169,19 @@ select.form-select::picker-icon {
 
 /* Sedikit penyesuaian tabel agar rapi */
 .table th {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: #475569;
     background-color: #f1f5f9;
     white-space: nowrap;
-    padding: 0.65rem 0.6rem;
+    padding: 0.5rem 0.45rem;
 }
 
 .table td {
     vertical-align: middle;
-    font-size: 0.875rem;
-    padding: 0.65rem 0.6rem;
+    font-size: 0.82rem;
+    padding: 0.5rem 0.45rem;
 }
 
 /* Card di tampilan mobile */
