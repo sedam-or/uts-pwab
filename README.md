@@ -264,18 +264,87 @@ flowchart LR
 
 ---
 
-### D. Pemetaan Utility Class Bootstrap 5 yang Dipakai di HTML
+### D. Dokumentasi Lengkap Class Bootstrap 5 di `index.html` Setiap Folder (& Halaman Lainnya)
 
-| Class Bootstrap | Fungsi di Project Ini |
-| :--- | :--- |
-| `d-none d-lg-flex` / `d-lg-none` | Menampilkan sidebar desktop hanya di `>= 992px` dan tombol hamburger hanya di `< 992px`. |
-| `d-none d-md-block` / `d-md-none` | Menampilkan tabel di `>= 768px` dan kartu bertumpuk di `< 768px`. |
-| `offcanvas offcanvas-start` | Komponen drawer navigasi dari kiri untuk layar tablet & smartphone. |
-| `table-responsive` | Pembungkus tabel agar tetap bisa di-scroll horizontal di tablet tanpa merusak layout halaman. |
-| `novalidate` (atribut `<form>`) | Mematikan balon error bawaan browser sehingga validasi penuh dikendalikan oleh JavaScript + Bootstrap `.is-invalid`. |
-| `is-invalid` + `invalid-feedback` | Class yang ditambahkan/dihapus oleh JS untuk memberi border merah dan memunculkan pesan error tepat di bawah input. |
-| `text-nowrap` | Mencegah tombol (`Edit`, `Hapus`, `< Daftar Matkul`) patah menjadi 2 baris di layar sempit. |
-| `min-vh-100` | Memastikan tinggi container minimal setinggi layar penuh (100% viewport height). |
+#### 1. Cara Membaca Kode Jarak Bootstrap 5 (Spacing Scale `0`–`5`)
+Sebelum membaca class seperti `mb-3`, `px-4`, atau `mt-auto`, pahami rumusnya:
+`{properti}{sisi}-{ukuran}`
+- **Properti**: `m` = `margin`, `p` = `padding`.
+- **Sisi**:
+  - `t` = top (atas), `b` = bottom (bawah)
+  - `s` = start (kiri pada bahasa LTR, menggantikan `l` di Bootstrap 4), `e` = end (kanan, menggantikan `r`)
+  - `x` = kiri & kanan sekaligus, `y` = atas & bawah sekaligus
+  - Kosong (misal `p-3`) = keempat sisi sekaligus.
+- **Skala Ukuran Bawaan Bootstrap 5** (basis `1rem = 16px`):
+  - `0` = `0px` (`0`)
+  - `1` = `4px` (`0.25rem`)
+  - `2` = `8px` (`0.5rem`)
+  - `3` = `16px` (`1rem`)
+  - `4` = `24px` (`1.5rem`)
+  - `5` = `48px` (`3rem`)
+  - `auto` = otomatis mengisi sisa ruang (sering dipakai untuk menengahkan `mx-auto` atau mendorong ke bawah `mt-auto`).
+- **Catatan Penting**: Bootstrap 5 bawaan **hanya menyediakan skala `0` sampai `5`** (jadi tidak ada `mb-8` di Bootstrap 5; skala tersebut adanya di Tailwind CSS, bukan Bootstrap 5). Jika butuh jarak lebih besar dari `3rem`, baru dibuat di `css/style.css`.
+
+---
+
+#### 2. Peta Class Bootstrap per Kategori (Fungsi & Kenapa Tidak Pakai Alternatifnya)
+
+##### a) Spacing (Margin, Padding, Gutter, Gap)
+
+| Class yang Dipakai | Dipakai di Mana & Untuk Apa | Kenapa Tidak Pakai Alternatifnya? |
+| :--- | :--- | :--- |
+| `mb-0` | Pada `<p>`, `<ul class="pagination">`, `.table` di dalam card | Menghilangkan margin bawah bawaan browser (Tag `<p>` dan `<ul>` defaultnya punya `margin-bottom: 1rem` yang bikin jarak footer/card jadi berlebih). Alternatif menulis `p { margin-bottom: 0; }` di CSS berisiko merusak paragraf biasa di tempat lain. |
+| `mb-1`, `mb-2`, `mb-3`, `mb-4` | Memberi jarak bertingkat: `mb-1` (4px) antara `<h3>` judul dan subjudul, `mb-2` (8px) pada heading sidebar & breadcrumb mobile, `mb-3` (16px) antara search bar dan tabel, `mb-4` (24px) antara header halaman dan `.card` utama | Memberi hirarki visual yang konsisten mengikuti skala Bootstrap daripada menebak angka pixel acak (`margin-bottom: 13px`, `22px`) di `style.css`. |
+| `mt-1`, `mt-3`, `mt-4`, `mt-auto` | `mt-1` di container submenu collapse; `mt-3` di footer pagination; `mt-auto` di blok `AKUN` paling bawah sidebar | `mt-auto` di dalam flex-column mendorong tombol **Keluar** menempel ke dasar sidebar secara otomatis; jauh lebih aman daripada `position: absolute; bottom: 0;` yang bisa menimpa menu saat layar pendek. |
+| `me-1`, `me-2`, `mx-auto`, `my-4` | `me-2` memberi jarak kanan `8px` antara ikon dan teks menu sidebar; `me-1` jarak antar tombol `Pengaturan` / `Edit` / `Hapus` di tabel; `mx-auto` menengahkan logo di `login.html`; `my-4` pada `<hr>` pemisah tombol form | Memakai `me-*` (`margin-end`) adalah standar Bootstrap 5 yang mendukung RTL; class lama `mr-*` sudah dihapus di Bootstrap 5. |
+| `p-3`, `p-4`, `p-md-4`, `p-lg-4`, `px-1`, `px-3`, `px-4`, `px-lg-4`, `py-2`, `py-4`, `pb-3`, `pt-3` | `p-3 p-md-4` pada `.card-body` & `.p-3.p-lg-4` pada `<main>`: padding kecil (`16px`) di HP agar ruang konten lega, lalu membesar (`24px`) di tablet/desktop. `pb-3` / `pt-3` membatasi garis pemisah logo & footer sidebar/pagination. `py-4` memberi ruang kosong saat tabel "Tidak ada data". | Tidak memakai `p-4` tetap di semua layar karena di smartphone `390px`, padding `24px` kiri-kanan memakan hampir `50px` ruang horizontal yang berharga. |
+| `g-2`, `g-3` vs `gap-2`, `gap-3` | **`g-2` / `g-3`** dipakai khusus pada `.row` (seperti baris search/filter dan tombol aksi di mobile card). **`gap-2` / `gap-3`** dipakai pada container `.d-flex` (seperti pembungkus kartu mobile `#*MobileList`, header topbar, dan footer pagination). | **Jangan tertukar**: Grid Bootstrap (`.row` + `.col-*`) menggunakan margin negatif, jadi jarak antar kolom harus memakai gutter (`g-*`), sedangkan Flexbox biasa memakai `gap-*`. Memakai margin manual pada tiap `.col-*` justru merusak lebar 12 kolom. |
+
+##### b) Flexbox & Penjajaran (`Alignment`)
+
+| Class yang Dipakai | Dipakai di Mana & Untuk Apa | Kenapa Tidak Pakai Alternatifnya? |
+| :--- | :--- | :--- |
+| `d-flex`, `flex-column`, `flex-grow-1` | `<div class="d-flex">` membungkus sidebar + konten utama. Area konten memakai `flex-grow-1 min-vh-100 d-flex flex-column` agar mengisi seluruh sisa lebar & tinggi layar. | Alternatif `display: grid` atau `float: left` membutuhkan pengaturan width manual per breakpoint, sedangkan `flex-grow-1` otomatis menyesuaikan lebar saat sidebar hilang di `< 992px`. |
+| `flex-md-row`, `flex-sm-row`, `flex-column-reverse` | Header halaman (`Daftar Dosen` + `+ Tambah Dosen`) dan footer pagination (`flex-column flex-sm-row`) agar menumpuk rapi di HP dan sejajar horizontal di layar lebih besar. Form footer memakai `flex-column-reverse flex-md-row`. | Alternatif menumpuk tombol secara manual dengan `<br>` atau media query custom menambah banyak CSS berulang. |
+| `align-items-center`, `align-items-md-center`, `justify-content-between`, `justify-content-center`, `justify-content-md-between` | `justify-content-between align-items-center` di `.topbar` (breadcrumb di kiri, email/avatar di kanan) dan di `.mobile-data-row`. `justify-content-center` di `login.html` untuk menengahkan kartu login. | Jauh lebih rapi & presisi secara vertikal dibanding `vertical-align` + `float: right` yang sering bocor (*clearfix issue*). |
+
+##### c) Grid System (`row` & `col-*`) & Visibilitas Responsif
+
+| Class yang Dipakai | Dipakai di Mana & Untuk Apa | Kenapa Tidak Pakai Alternatifnya? |
+| :--- | :--- | :--- |
+| `row`, `col-12`, `col-6`, `col-4`, `col-md-2`, `col-md-3`, `col-md-4`, `col-md-6`, `col-md-8`, `col-lg-4`, `col-lg-8` | Membagi layar berbasis 12 kolom secara responsif: di HP `col-12` (100% penuh 1 kolom), di tablet/desktop dibagi proporsional (`col-md-8` + `col-md-4` untuk search & filter di `lecturers/index.html`; `col-md-6` + `col-md-3` + `col-md-3` di `courses/index.html`; `col-4` atau `col-6` di tombol aksi mobile card). | Memakai `width: 33.33%` di CSS manual akan membuat elemen tetap sempit saat dibuka di smartphone; grid Bootstrap otomatis menumpuk jadi `100%` di bawah `768px`. |
+| `d-none`, `d-lg-flex`, `d-lg-none`, `d-lg-block`, `d-md-block`, `d-md-none`, `d-sm-inline` | Mengatur komponen mana yang muncul di layar tertentu: sidebar desktop (`d-none d-lg-flex`), tombol hamburger & breadcrumb mobile (`d-lg-none`), tabel desktop/tablet (`d-none d-md-block`), kartu HP (`d-md-none`), dan teks email topbar (`d-none d-sm-inline`). | Memakai JavaScript `window.innerWidth` untuk show/hide elemen bisa menyebabkan layout berkedip (*flicker*) saat resize layar; CSS display utilities bekerja instan di level browser. |
+
+##### d) Card, Border, Background, Shadow, & Ukuran
+
+| Class yang Dipakai | Dipakai di Mana & Untuk Apa | Kenapa Tidak Pakai Alternatifnya? |
+| :--- | :--- | :--- |
+| `card`, `card-body`, `shadow-sm`, `border`, `rounded-3` | Container utama pembungkus filter + tabel di semua `index.html`, pembungkus form di `create/update.html`, dan info card di `organizers`/`instructors`. | Memakai `shadow-sm` + `border` tipis memberi kesan bersih/modern sesuai wireframe, bukan `shadow-lg` yang terlihat terlalu berat dan jadul. |
+| `border-top`, `border-bottom`, `bg-light`, `bg-white` | `border-bottom` memisahkan logo SIAKAD di sidebar; `border-top` memisahkan blok `AKUN` & blok pagination; `bg-white` pada ikon search (`input-group-text`) agar menyatu dengan input putih; `bg-light` pada input `readonly` di `instructors`. | Memanfaatkan utility border & background Bootstrap menghindari pembuatan class CSS baru hanya untuk garis pemisah 1px. |
+| `w-100`, `min-vh-100` | `w-100` membuat tombol `Masuk` di login dan tombol aksi di mobile card selebar container; `min-vh-100` membuat tinggi wrapper konten minimal 100% layar. | Lebih konsisten dibanding `height: 100%` yang sering gagal penuh kalau parent (`html`, `body`) tidak diset `height: 100%`. |
+
+##### e) Tabel, Pagination, Input Group, Tombol, & Tipografi
+
+| Class yang Dipakai | Dipakai di Mana & Untuk Apa | Kenapa Tidak Pakai Alternatifnya? |
+| :--- | :--- | :--- |
+| `table`, `table-hover`, `table-responsive`, `align-middle` | Pada seluruh tabel daftar data (`lecturers`, `programs`, `organizers`, `courses`, `instructors`). `table-hover` memberi sorotan saat kursor lewat; `align-middle` memastikan teks 2 baris (`NUPTK` + `email`) sejajar vertikal dengan tombol aksi. | Tidak memakai `table-striped` (belang-belang) karena wireframe memakai garis pemisah antar baris yang bersih di atas latar putih. |
+| `pagination`, `pagination-sm`, `page-item`, `page-link`, `active`, `disabled` | Navigasi halaman data (5 baris/halaman) di `lecturers/index.html`, `programs/index.html`, dan `courses/index.html`. | Memakai `pagination-sm` agar tombol halaman (`< 1 2 3 >`) proporsional dan tidak kebesaran di layar HP. |
+| `input-group`, `input-group-text`, `form-control`, `form-select`, `form-select-sm` | Menggabungkan ikon kaca pembesar (`bi-search`) dengan input teks pencarian (`searchDosen`, `searchProdi`, `searchMatkul`), serta dropdown filter. | Alternatif menaruh ikon dengan `position: absolute` di dalam `<input>` rawan menimpa teks yang diketik user jika padding kiri lupa diatur. |
+| `btn`, `btn-primary`, `btn-outline-primary`, `btn-outline-danger`, `btn-outline-secondary`, `btn-sm`, `btn-close` | Hierarki visual tombol aksi: **Primary solid** (`+ Tambah ...`, `Pengaturan`, `Simpan`), **Outline Primary** (`Edit`), **Outline Danger** (`Hapus`), **Outline Secondary** (`Batal`, `< Daftar Prodi`), dan `btn-sm` di dalam baris tabel/kartu. | Jika semua tombol dibuat `btn-primary` solid, user sulit membedakan mana aksi utama (*Pengaturan*), aksi ubah (*Edit*), dan aksi berbahaya (*Hapus*). |
+| `fw-bold`, `fw-semibold`, `fw-medium`, `fs-5`, `lh-sm`, `small`, `text-muted`, `text-dark`, `text-danger`, `text-center`, `text-md-end`, `text-end`, `text-break`, `text-nowrap`, `text-decoration-none` | Mengatur ketebalan font (`fw-*`), ukuran (`fs-5`, `small`), kerapatan baris logo (`lh-sm`), warna teks, perataan responsif (`text-md-end` untuk tombol kembali di desktop), `text-break` agar email panjang di kartu HP tidak merusak lebar kartu, dan `text-nowrap` agar tombol aksi tidak patah ke 2 baris. | Memakai utility tipografi Bootstrap menjaga ukuran & ketebalan teks seragam di 17 halaman tanpa menulis `font-weight: 600` berulang kali di CSS. |
+| `collapse`, `show`, `offcanvas`, `offcanvas-start`, `offcanvas-header`, `offcanvas-body` | `collapse` + `show` membuka accordion menu aktif di sidebar secara otomatis; `offcanvas` mengubah sidebar menjadi drawer geser dari kiri (`offcanvas-start`) di `< 992px`. | Menggunakan komponen JS bawaan Bootstrap menghindari menulis logika animasi slide & backdrop klik-tutup sendiri. |
+
+---
+
+#### 3. Ringkasan Perbedaan Class Bootstrap di `index.html` Setiap Folder
+
+| File `index.html` | Struktur Filter & Grid Utama | Jumlah Kolom Tabel (`>= 768px`) | Tombol Aksi Mobile Card (`< 768px`) | Pagination |
+| :--- | :--- | :--- | :--- | :--- |
+| [lecturers/index.html](file:///home/kepolu/UTS_PWAB/siakad/lecturers/index.html) | `.row.g-2`: Search `col-md-8` + Filter Homebase `col-md-4` | 7 kolom (`No`, `NUPTK`, `NIK`, `Email`, `No. HP`, `Homebase`, `Aksi`) | 2 tombol (`col-6`: `Edit`, `Hapus`) | Ya (5/hal) |
+| [programs/index.html](file:///home/kepolu/UTS_PWAB/siakad/programs/index.html) | Input group Search penuh 1 baris (tanpa `.row` filter tambahan) | 3 kolom (`No`, `Nama Program Studi`, `Aksi`) | 3 tombol (`col-4`: `Pengaturan`, `Edit`, `Hapus`) | Ya (5/hal) |
+| [programs/organizers/index.html](file:///home/kepolu/UTS_PWAB/siakad/programs/organizers/index.html) | 2 `.card`: Kartu Info Prodi (`col-md-2` + `col-md-4` + `col-md-4` + `col-md-2`) + Kartu Riwayat Pejabat | 6 kolom (`No`, `Dosen`, `Jabatan`, `Mulai`, `Selesai`, `Aksi`) | 2 tombol (`col-6`: `Edit`, `Hapus`) | Tidak |
+| [courses/index.html](file:///home/kepolu/UTS_PWAB/siakad/courses/index.html) | `.row.g-2`: Search `col-md-6` + Filter Prodi `col-md-3` + Filter Semester `col-md-3` | 6 kolom (`No`, `Kode`, `Nama Mata Kuliah`, `Program Studi`, `Semester`, `Aksi`) | 3 tombol (`col-4`: `Pengaturan`, `Edit`, `Hapus`) | Ya (5/hal) |
+| [courses/instructors/index.html](file:///home/kepolu/UTS_PWAB/siakad/courses/instructors/index.html) | 2 `.card`: Kartu Info Matkul (`col-6 col-md-2`, `col-md-3`, `col-md-3`, `col-6 col-md-2`, `col-md-2`) + Kartu Pengampu dengan `.form-select-sm` | 4 kolom (`No`, `Dosen Pengampu`, `Tahun Akademik`, `Aksi`) | 2 tombol (`col-6`: `Edit`, `Hapus`) | Tidak |
 
 ---
 
